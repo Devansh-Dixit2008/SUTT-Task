@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { Button, FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import MatchRow, { Match } from "../components/MatchRow";
 
-
 export default function Index() {
-    const [matches, setMatches] = useState<Match[]>([
+  const [matches, setMatches] = useState<Match[]>([
     { id: "1", home: "Arsenal", away: "Chelsea", kickoff: "17:30", followed: false },
     { id: "2", home: "Liverpool", away: "Tottenham", kickoff: "20:00", followed: false },
     { id: "3", home: "Real Madrid", away: "Barcelona", kickoff: "00:30", followed: false },
@@ -27,6 +26,28 @@ export default function Index() {
     { id: "20", home: "Galatasaray", away: "Fenerbahçe", kickoff: "22:30", followed: false },
   ]);
 
+  const [home, setHome] = useState("");
+  const [away, setAway] = useState("");
+
+  const [filter, setFilter] = useState<"all" | "following">("all");
+  const visibleMatches = filter === "all" ? matches : matches.filter((m) => m.followed);
+
+  const addMatch = () => {
+    if (home.trim() === "" || away.trim() === "") return;
+
+    const newMatch: Match = {
+      id: Date.now().toString(),
+      home: home.trim(),
+      away: away.trim(),
+      kickoff: "TBD",
+      followed: false,
+    };
+
+    setMatches([newMatch, ...matches]);
+    setHome("");
+    setAway("");
+  };
+
   const toggleFollow = (matchId: string) => {
     setMatches(
       matches.map((match) =>
@@ -38,11 +59,27 @@ export default function Index() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Today's Matches</Text>
-
+      <View style={styles.inputRow}>
+        <TextInput style={styles.input} placeholder="Home team" value={home} onChangeText={setHome} />
+        <TextInput style={styles.input} placeholder="Away team" value={away} onChangeText={setAway} />
+        <Button title="Add match" onPress={addMatch} />
+      </View>
+      <View style={styles.filterRow}>
+        {(["all", "following"] as const).map((option) => (
+          <Pressable
+            key={option}
+            style={[styles.chip, filter === option && styles.chipActive]}
+            onPress={() => setFilter(option)}
+          >
+            <Text>{option}</Text>
+          </Pressable>
+        ))}
+      </View>
       <FlatList
-        data={matches}
+        data={visibleMatches}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <MatchRow match={item} onPress={() => toggleFollow(item.id)} />}
+        ListEmptyComponent={<Text>No followed matches yet</Text>}
       />
     </View>
   );
@@ -59,5 +96,32 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "bold",
     marginBottom: 20,
+  },
+  inputRow: {
+    flexDirection: "row",
+    gap: 10,
+    marginBottom: 20,
+  },
+  input: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: "#ddd",
+    padding: 10,
+    borderRadius: 5,
+    backgroundColor: "white",
+  },
+  filterRow: {
+    flexDirection: "row",
+    gap: 8,
+    marginBottom: 10,
+  },
+  chip: {
+    paddingVertical: 6,
+    paddingHorizontal: 14,
+    borderRadius: 16,
+    backgroundColor: "#e0e0e0",
+  },
+  chipActive: {
+    backgroundColor: "#4CAF50",
   },
 });
