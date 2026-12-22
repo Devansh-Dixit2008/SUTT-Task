@@ -1,13 +1,7 @@
 import { useState } from "react";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import MatchRow, { Match } from "../components/MatchRow";
 
-type Match = {
-  id: string;
-  home: string;
-  away: string;
-  kickoff: string;
-  followed: boolean;
-};
 
 export default function Index() {
     const [matches, setMatches] = useState<Match[]>([
@@ -48,16 +42,7 @@ export default function Index() {
       <FlatList
         data={matches}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <Pressable style={styles.matchRow} onPress={() => toggleFollow(item.id)}>
-            <Text style={styles.teams}>
-              {item.home} vs {item.away}
-            </Text>
-            <Text style={styles.kickoff}>
-              {item.followed ? "★" : "☆"} {item.kickoff}
-            </Text>
-          </Pressable>
-        )}
+        renderItem={({ item }) => <MatchRow match={item} onPress={() => toggleFollow(item.id)} />}
       />
     </View>
   );
@@ -74,25 +59,5 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "bold",
     marginBottom: 20,
-  },
-  matchRow: {
-    backgroundColor: "white",
-    padding: 15,
-    marginVertical: 5,
-    borderRadius: 10,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  teams: {
-    fontSize: 16,
-    color: "#333",
-  },
-  kickoff: {
-    fontSize: 14,
-    color: "#666",
   },
 });
