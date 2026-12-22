@@ -10,10 +10,27 @@ type Match = {
 };
 
 export default function Index() {
-  const [matches, setMatches] = useState<Match[]>([
+    const [matches, setMatches] = useState<Match[]>([
     { id: "1", home: "Arsenal", away: "Chelsea", kickoff: "17:30", followed: false },
     { id: "2", home: "Liverpool", away: "Tottenham", kickoff: "20:00", followed: false },
     { id: "3", home: "Real Madrid", away: "Barcelona", kickoff: "00:30", followed: false },
+    { id: "4", home: "Man City", away: "Man United", kickoff: "18:00", followed: false },
+    { id: "5", home: "Newcastle", away: "Aston Villa", kickoff: "15:30", followed: false },
+    { id: "6", home: "Everton", away: "West Ham", kickoff: "20:30", followed: false },
+    { id: "7", home: "Brighton", away: "Fulham", kickoff: "17:30", followed: false },
+    { id: "8", home: "Bayern Munich", away: "Dortmund", kickoff: "23:00", followed: false },
+    { id: "9", home: "Leverkusen", away: "RB Leipzig", kickoff: "20:00", followed: false },
+    { id: "10", home: "Atlético Madrid", away: "Sevilla", kickoff: "01:30", followed: false },
+    { id: "11", home: "Valencia", away: "Villarreal", kickoff: "22:45", followed: false },
+    { id: "12", home: "Inter", away: "AC Milan", kickoff: "01:15", followed: false },
+    { id: "13", home: "Juventus", away: "Napoli", kickoff: "22:30", followed: false },
+    { id: "14", home: "Roma", away: "Lazio", kickoff: "19:30", followed: false },
+    { id: "15", home: "PSG", away: "Marseille", kickoff: "01:15", followed: false },
+    { id: "16", home: "Lyon", away: "Monaco", kickoff: "21:30", followed: false },
+    { id: "17", home: "Ajax", away: "PSV", kickoff: "19:00", followed: false },
+    { id: "18", home: "Benfica", away: "Porto", kickoff: "02:00", followed: false },
+    { id: "19", home: "Celtic", away: "Rangers", kickoff: "18:00", followed: false },
+    { id: "20", home: "Galatasaray", away: "Fenerbahçe", kickoff: "22:30", followed: false },
   ]);
 
   const toggleFollow = (matchId: string) => {
