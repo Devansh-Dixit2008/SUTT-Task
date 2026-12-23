@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useState } from "react";
 import { Button, FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import MatchRow, { Match } from "../components/MatchRow";
@@ -78,7 +79,12 @@ export default function Index() {
       <FlatList
         data={visibleMatches}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <MatchRow match={item} onPress={() => toggleFollow(item.id)} />}
+        renderItem={({ item }) => (
+          <MatchRow
+            match={item}
+            onPress={() => router.push({ pathname: "/match/[id]", params: { id: item.id } })}
+          />
+        )}
         ListEmptyComponent={<Text>No followed matches yet</Text>}
       />
     </View>
