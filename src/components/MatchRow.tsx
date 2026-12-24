@@ -11,11 +11,12 @@ export type Match = {
 type MatchRowProps = {
     match: Match;
     onPress: () => void;
+    onLongPress: () => void;
 };
 
-export default function MatchRow({ match, onPress }: MatchRowProps) {
+export default function MatchRow({ match, onPress, onLongPress }: MatchRowProps) {
     return (
-        <Pressable style={styles.matchRow} onPress={onPress}>
+        <Pressable style={styles.matchRow} onPress={onPress} onLongPress={onLongPress}>
             <Text style={styles.teams}>
                 {match.home} vs {match.away}
             </Text>

@@ -82,7 +82,8 @@ export default function Index() {
         renderItem={({ item }) => (
           <MatchRow
             match={item}
-            onPress={() => router.push({ pathname: "/match/[id]", params: { id: item.id } })}
+            onPress={() => router.push({ pathname: "/match/[id]", params: { id: item.id, home: item.home, away: item.away, kickoff: item.kickoff } })}
+            onLongPress={()=>toggleFollow(item.id)}
           />
         )}
         ListEmptyComponent={<Text>No followed matches yet</Text>}
